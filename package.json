@@ -1,0 +1,14 @@
+{
+  "name": "icon-generator",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "docker:build": "docker build -t icon-generator .",
+    "docker:run:ios": "docker run -it --rm -e PLATFORM=ios -e IMAGE_PATH=/app/input.png -v $(pwd)/input.png:/app/input.png -v $(pwd)/output:/app icon-generator",
+    "docker:run:android": "docker run -it --rm -e PLATFORM=android -e IMAGE_PATH=/app/input.png -v $(pwd)/input.png:/app/input.png -v $(pwd)/output:/app icon-generator"
+  },
+  "dependencies": {
+    "puppeteer": "^24.19.0"
+  }
+}
